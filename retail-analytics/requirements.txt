@@ -1,0 +1,9 @@
+pandas
+numpy
+mysql-connector-python
+matplotlib
+faker
+google-cloud-bigquery
+python-dotenv
+sqlalchemy
+pymysql

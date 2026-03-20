@@ -1,0 +1,23 @@
+# System
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+retail-analytics/.env
+retail-analytics/config/*.json
+gcp-key.json
+
+# Data & Logs
+retail-analytics/logs/*.log
+retail-analytics/data/raw/
+retail-analytics/data/processed/
+
+# IDE
+.vscode/
+.idea/
+.project
+.settings/
+*.log

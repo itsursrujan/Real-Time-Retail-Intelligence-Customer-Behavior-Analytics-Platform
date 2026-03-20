@@ -1,0 +1,8 @@
+.env
+config/gcp-key.json
+__pycache__/
+*.pyc
+logs/*.log
+data/raw/
+data/processed/
+config/retail-490804-32cdf85ead31.json

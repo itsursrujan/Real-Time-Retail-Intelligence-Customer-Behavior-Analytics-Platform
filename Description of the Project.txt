@@ -1,0 +1,43 @@
+--- REAL-TIME RETAIL INTELLIGENCE & CUSTOMER BEHAVIOR ANALYTICS PLATFORM ---
+
+PROJECT OVERVIEW:
+This platform is a comprehensive Data Engineering and Business Intelligence solution designed to handle the full lifecycle of retail data. It automates the process of generating synthetic customer behavior data, transforming it via an ETL pipeline, and synchronizing it across local SQL storage and enterprise Cloud data warehouses.
+
+ARCHITECTURE & COMPONENTS:
+
+1. DATA GENERATION (Faker Engine)
+   - Generates high-fidelity synthetic retail orders, including customer IDs, product IDs, quantities, and realistic pricing.
+   - Designed to mimic 3-4 years of historical retail activity.
+
+2. ETL PIPELINE (Python & Pandas)
+   - Performs strict data validation (removing negative quantities/prices).
+   - Standardizes date formats across multiple storage backends.
+   - Calculates key business metrics like 'Revenue' at the row level.
+
+3. DUAL-STAGE STORAGE (MySQL & BigQuery)
+   - Local Storage: Uses MySQL as a transactional layer with automated table setup and batch-processing (1,000 rows/batch) to ensure performance.
+   - Cloud Warehouse: Integrates with Google BigQuery for enterprise-scale analytics, utilizing explicit schemas for maximum data precision.
+
+4. BUSINESS INTELLIGENCE (Orchestrated Analytics)
+   - Automated Analysis: Generates 'Top 10 Products' and 'Monthly Revenue' CSV reports.
+   - Visual Reports: Automatically renders trend charts (PNG) using Matplotlib.
+   - Interactive Dashboard: A premium, web-based dashboard with a 'Glassmorphism' dark-mode design, providing a modern BI interface similar to Power BI or Looker.
+
+5. UNIFIED ORCHESTRATION (run.py)
+   - A single-entry point that manages the entire stack.
+   - Includes health checks for GCP connections and automated database migrations.
+
+TECHNICAL STACK:
+- Backend: Python 3.13
+- Database: MySQL (Transactional), Google BigQuery (Analytical)
+- Libraries: Pandas, NumPy, SQLAlchemy, Pymysql, Matplotlib, mysql-connector-python
+- Frontend: HTML5, CSS3 (Custom Glassmorphism), Chart.js
+- Security: Decoupled configuration via python-dotenv (.env)
+
+SECURITY & BEST PRACTICES:
+- Decoupled sensitive credentials from source code.
+- Atomic database transactions with rollback capabilities.
+- Standardized logging to prevent "silent failures" in the data pipeline.
+- Scalable batch-loading to handle thousands of records without memory spikes.
+
+This project demonstrates a professional-grade implementation of a modern data stack, bridging the gap between local transactional systems and cloud-based analytical insights.

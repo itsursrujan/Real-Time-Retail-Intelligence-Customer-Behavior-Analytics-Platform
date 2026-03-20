@@ -1,0 +1,42 @@
+--- REAL-TIME RETAIL INTELLIGENCE PLATFORM: EXECUTION GUIDE ---
+
+Follow these steps to run the complete end-to-end data pipeline and launch the dashboard.
+
+PREREQUISITES:
+1. Ensure Python 3.10+ is installed.
+2. Ensure MySQL is running locally and you have created the 'retail' database.
+3. Ensure you have a Google Cloud Project and a Service Account JSON key.
+
+STEP 1: ENVIRONMENT SETUP
+1. Open a terminal in the project folder.
+2. Install the required dependencies:
+   python -m pip install -r retail-analytics/requirements.txt
+
+STEP 2: CONFIGURATION
+1. Open the '.env' file in the 'retail-analytics' folder.
+2. Verify your DB_PASSWORD (currently set as 'srujanka123' based on your previous input).
+3. Place your Google Cloud Service Account JSON key inside 'retail-analytics/config/' and name it 'gcp-key.json'.
+
+STEP 3: RUNNING THE PIPELINE
+The project is fully orchestrated via 'run.py'. You do not need to run individual scripts.
+
+To run the FULL project (from data generation to dashboard):
+   python run.py
+
+To run SPECIFIC phases (if needed):
+   python run.py --phase verify     (Verify BigQuery connection)
+   python run.py --phase generate   (Create synthetic data)
+   python run.py --phase etl        (Clean data)
+   python run.py --phase mysql      (Load data to MySQL)
+   python run.py --phase bigquery   (Load data to BigQuery Cloud)
+   python run.py --phase analysis   (Generate reports/charts)
+   python run.py --phase dashboard  (Launch the web dashboard)
+
+STEP 4: VIEWING RESULTS
+- Terminal: Watch the live logs for progress and batch updates.
+- Dashboard: After the script completes, your default browser will open the Interactive BI Dashboard (http://localhost:8080).
+- Data Files: Cleaned data and reports can be found in 'retail-analytics/data/processed/'.
+- Logs: Full execution history is available in 'retail-analytics/logs/app.log'.
+
+SUPPORT:
+If you encounter database connection errors, ensure your MySQL service is active and the credentials in '.env' are correct. Use 'python run.py --phase verify' to check your Google Cloud access.
